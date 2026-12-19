@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  const APP_VERSION = "1.0.1";
+
   const FALLBACK_CONFIG = {
     appName: "Ember",
     storageKey: "ember_settings_v1",
@@ -28,7 +30,7 @@
   // アプリケーションの単一状態オブジェクト
   const state = {
     config: FALLBACK_CONFIG,
-    version: "1.0.0",
+    version: APP_VERSION,
     settings: { ...FALLBACK_CONFIG.defaults },
     isPanelOpen: false,
     isLocked: false,
@@ -151,24 +153,22 @@
     }
   }
 
-  async function checkVersion(isInitialCheck) {
+  async function checkVersion() {
     try {
       const data = await loadJsonNoCache("version.json");
       if (!data || typeof data.version !== "string") {
         return;
       }
 
-      if (isInitialCheck) {
-        state.version = data.version;
-        elements.appVersion.textContent = `v${state.version}`;
-        return;
-      }
-
-      if (data.version !== state.version) {
+      if (data.version !== APP_VERSION) {
         showStatus("新しいバージョンを検出しました。更新します...", 2000);
         if ("caches" in window) {
           const keys = await caches.keys();
           await Promise.all(keys.map((key) => caches.delete(key)));
+        }
+        if ("serviceWorker" in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map((reg) => reg.update()));
         }
         setTimeout(() => {
           window.location.reload();
@@ -537,9 +537,11 @@
     requestWakeLock();
     registerServiceWorker();
 
-    await checkVersion(true);
+    elements.appVersion.textContent = `v${APP_VERSION}`;
+
+    await checkVersion();
     setInterval(() => {
-      checkVersion(false);
+      checkVersion();
     }, state.config.versionCheckIntervalMs);
   }
 

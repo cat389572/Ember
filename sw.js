@@ -1,4 +1,4 @@
-const CACHE_NAME = "ember-cache-v1.0.0";
+const CACHE_NAME = "ember-cache-v1.0.1";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -38,6 +38,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request, { cache: "no-cache" })
+      .then((response) => {
+        if (response && response.ok && event.request.method === "GET") {
+          const cloned = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, cloned));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
