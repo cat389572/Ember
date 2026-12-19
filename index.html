@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0402">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Ember - 炎の揺らぎ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="flame-surface" class="flame-surface" aria-label="炎の揺らぎ表示エリア">
+    <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+    <button
+      id="ui-toggle-btn"
+      class="ui-toggle-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="control-panel"
+    >
+      設定
+    </button>
+
+    <section id="control-panel" class="control-panel" aria-label="アプリ設定" hidden>
+      <div class="panel-header">
+        <h1 class="panel-title">Ember</h1>
+        <span id="app-version" class="app-version">v1.0.0</span>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="brightness-input">
+          <span>明るさ</span>
+          <span id="brightness-value" class="control-value">70%</span>
+        </label>
+        <input id="brightness-input" type="range" min="10" max="100" value="70">
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="speed-input">
+          <span>揺らぎの速さ</span>
+          <span id="speed-value" class="control-value">45%</span>
+        </label>
+        <input id="speed-input" type="range" min="10" max="100" value="45">
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="warmth-input">
+          <span>色味（赤み - オレンジ）</span>
+          <span id="warmth-value" class="control-value">60%</span>
+        </label>
+        <input id="warmth-input" type="range" min="0" max="100" value="60">
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="timer-select">
+          <span>スリープタイマー</span>
+          <span id="timer-remaining" class="control-value">なし</span>
+        </label>
+        <select id="timer-select" class="timer-select">
+          <option value="0">なし（連続再生）</option>
+          <option value="15">15分</option>
+          <option value="30">30分</option>
+          <option value="60">60分</option>
+          <option value="90">90分</option>
+        </select>
+      </div>
+
+      <div class="panel-actions">
+        <button id="lock-btn" class="action-btn" type="button">操作ロック</button>
+        <button id="reset-btn" class="action-btn action-btn-secondary" type="button">初期値に戻す</button>
+      </div>
+    </section>
+
+    <button id="unlock-btn" class="unlock-btn" type="button" hidden>
+      ロック解除（長押し）
+    </button>
+  </main>
+</body>
+</html>

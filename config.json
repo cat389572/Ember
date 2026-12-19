@@ -1,0 +1,23 @@
+{
+  "appName": "Ember",
+  "storageKey": "ember_settings_v1",
+  "versionCheckIntervalMs": 300000,
+  "uiAutoHideMs": 5000,
+  "defaults": {
+    "brightness": 70,
+    "speed": 45,
+    "warmth": 60,
+    "timerMinutes": 0
+  },
+  "limits": {
+    "brightness": { "min": 10, "max": 100 },
+    "speed": { "min": 10, "max": 100 },
+    "warmth": { "min": 0, "max": 100 },
+    "timerMinutes": [0, 15, 30, 60, 90]
+  },
+  "fadeOut": {
+    "ratioOfTimer": 0.25,
+    "minDurationMs": 60000,
+    "maxDurationMs": 600000
+  }
+}

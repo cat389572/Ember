@@ -1,0 +1,10 @@
+{
+  "name": "Ember - 炎の揺らぎ",
+  "short_name": "Ember",
+  "description": "炎の色と揺らぎのみを画面全体に表示するヒーリングアプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0402",
+  "theme_color": "#0d0402",
+  "orientation": "any"
+}
