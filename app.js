@@ -327,11 +327,13 @@
   }
 
   function setLocked(locked) {
+    if (locked) {
+      togglePanel(false);
+    }
     state.isLocked = locked;
     elements.unlockBtn.hidden = !locked;
     elements.uiToggleBtn.hidden = locked;
     if (locked) {
-      togglePanel(false);
       showStatus("操作をロックしました（解除は下部ボタンを長押し）");
     } else {
       revealUiToggle();
@@ -408,6 +410,12 @@
   }
 
   function bindEvents() {
+    document.addEventListener("pointerdown", () => {
+      if (!state.isSleeping && !state.wakeLock) {
+        requestWakeLock();
+      }
+    });
+
     elements.surface.addEventListener("pointerdown", (event) => {
       if (state.isSleeping) {
         state.settings.timerMinutes = 0;
@@ -526,6 +534,7 @@
     bindEvents();
     startFlameLoop();
     scheduleUiAutoHide();
+    requestWakeLock();
     registerServiceWorker();
 
     await checkVersion(true);
